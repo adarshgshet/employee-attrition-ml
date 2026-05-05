@@ -14,7 +14,7 @@ st.set_page_config(page_title="Attrition Predictor", layout="centered")
 
 st.title(" Employee Attrition Prediction System")
 
-st.markdown("### Enter Employee Details")
+st.markdown("Enter Employee Details")
 
 # Inputs
 age = st.slider("Age", 18, 60, 30)
@@ -49,14 +49,14 @@ if st.button("Predict"):
     result = model.predict(input_data)[0]
     prob = model.predict_proba(input_data)[0][1]
 
-    st.markdown("## 🔍 Prediction Result")
+    st.markdown("Prediction Result")
 
     if result == 1:
         st.error(" Employee Likely to Leave")
     else:
         st.success(" Employee Likely to Stay")
 
-    st.write(f"### Confidence: {prob:.2f}")
+    st.write(f"Confidence: {prob:.2f}")
 
     # Risk Level
     if prob > 0.7:
